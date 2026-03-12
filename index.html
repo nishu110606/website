@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cafe - Best Coffee & Food</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1600&h=700&fit=crop') center/cover;
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #6B4423;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .cta-btn:hover {
+            background: #3E2723;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: #3E2723;
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Features */
+        .features {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #3E2723;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .feature-content {
+            padding: 1.5rem;
+        }
+
+        .feature-card h3 {
+            color: #3E2723;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Popular Items */
+        .popular {
+            padding: 5rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .popular-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .popular-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .popular-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .popular-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .popular-info {
+            padding: 1.5rem;
+        }
+
+        .popular-info h3 {
+            color: #3E2723;
+            margin-bottom: 0.5rem;
+        }
+
+        .popular-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .popular-price {
+            font-size: 1.5rem;
+            color: #6B4423;
+            font-weight: bold;
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-text {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: #3E2723;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact CTA */
+        .contact-cta {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #3E2723;
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #FFD700;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .popular-grid,
+            .gallery-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">☕ My Cafe</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="provider.html">Providers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to My Cafe</h1>
+        <p>Experience the perfect blend of taste, ambiance, and quality coffee</p>
+        <a href="menu.html" class="cta-btn">Explore Menu</a>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="about-container">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&h=600&fit=crop" alt="Cafe Interior" class="about-img">
+            <div class="about-content">
+                <h2>About Our Cafe</h2>
+                <p>Welcome to My Cafe, where passion meets perfection in every cup. Since 2018, we've been serving the finest coffee and delicious food to our valued customers.</p>
+                <p>Our commitment to quality starts with sourcing the best Arabica beans from sustainable farms around the world. Each cup is crafted with care by our expert baristas who are passionate about coffee.</p>
+                <p>Whether you're here for a quick espresso, a relaxed brunch, or a place to work, we provide a warm and welcoming atmosphere that feels like home.</p>
+                <a href="#" class="cta-btn">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <h2 class="section-title">Why Choose Us</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&h=400&fit=crop" alt="Premium Coffee Beans" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Premium Coffee</h3>
+                        <p>Freshly roasted beans from the world's best coffee regions, carefully selected for quality</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=400&fit=crop" alt="Fresh Pastries" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Fresh Food</h3>
+                        <p>Daily baked pastries and delicious meals made with love and fresh ingredients</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&h=400&fit=crop" alt="Cozy Cafe Interior" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Cozy Ambiance</h3>
+                        <p>Comfortable seating and warm atmosphere perfect for relaxation and productivity</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=600&h=400&fit=crop" alt="Barista Making Coffee" class="feature-img">
+                    <div class="feature-content">
+                        <h3>Expert Baristas</h3>
+                        <p>Skilled and passionate baristas dedicated to crafting the perfect cup every time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Items -->
+    <section class="popular">
+        <div class="popular-container">
+            <h2 class="section-title">Popular Items</h2>
+            <div class="popular-grid">
+                <div class="popular-item">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=400&fit=crop" alt="Espresso" class="popular-img">
+                    <div class="popular-info">
+                        <h3>Classic Espresso</h3>
+                        <p>Rich, bold espresso shot</p>
+                        <span class="popular-price">₹99</span>
+                    </div>
+                </div>
+                <div class="popular-item">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&h=400&fit=crop" alt="Cappuccino" class="popular-img">
+                    <div class="popular-info">
+                        <h3>Cappuccino</h3>
+                        <p>Espresso with steamed milk foam</p>
+                        <span class="popular-price">₹149</span>
+                    </div>
+                </div>
+                <div class="popular-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&h=400&fit=crop" alt="Cheesecake" class="popular-img">
+                    <div class="popular-info">
+                        <h3>Cheesecake</h3>
+                        <p>Creamy New York style</p>
+                        <span class="popular-price">₹199</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery">
+        <div class="gallery-container">
+            <h2 class="section-title">Our Gallery</h2>
+            <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&h=400&fit=crop" alt="Coffee Shop" class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&h=400&fit=crop" alt="Coffee Beans" class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=400&fit=crop" alt="Barista" class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=400&fit=crop" alt="Coffee Cup" class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&h=400&fit=crop" alt="Cafe Interior" class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&h=400&fit=crop" alt="Latte Art" class="gallery-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Best coffee in town! The ambiance is perfect for work meetings and the staff is incredibly friendly. Highly recommend their cappuccino!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop" alt="Customer" class="author-img">
+                        <div class="author-info">
+                            <h4>Rahul Sharma</h4>
+                            <p>Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Amazing food and coffee! Their croissants are freshly baked and delicious. This has become my favorite spot for breakfast."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop" alt="Customer" class="author-img">
+                        <div class="author-info">
+                            <h4>Priya Patel</h4>
+                            <p>Food Blogger</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Great place to relax and enjoy quality coffee. The service is quick and the atmosphere is cozy. Will definitely visit again!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop" alt="Customer" class="author-img">
+                        <div class="author-info">
+                            <h4>Amit Kumar</h4>
+                            <p>Coffee Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="contact-cta">
+        <h2>Visit Us Today!</h2>
+        <p>Experience the best coffee and food in a warm, welcoming environment</p>
+        <a href="contact.html" class="cta-btn">Get In Touch</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>My Cafe</h3>
+                <p>Serving the finest coffee and food since 2018. Your satisfaction is our priority.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="provider.html">Providers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li>📍 123 Coffee Street, Mumbai</li>
+                    <li>📞 +91 98765 43210</li>
+                    <li>✉️ info@mycafe.com</li>
+                    <li>⏰ Mon-Sun: 8AM - 10PM</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 My Cafe. All rights reserved. | Made with ❤️ for coffee lovers</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Providers - My Cafe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1600&h=600&fit=crop') center/cover;
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #3E2723;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Providers Grid */
+        .providers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .provider-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .provider-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .provider-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .provider-info {
+            padding: 1.5rem;
+        }
+
+        .provider-info h3 {
+            color: #3E2723;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .provider-category {
+            color: #6B4423;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: #FFE4B5;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .provider-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .provider-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .detail-item strong {
+            color: #3E2723;
+        }
+
+        /* Contact Button */
+        .contact-btn {
+            display: inline-block;
+            background: #6B4423;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #3E2723;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
+            color: white;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #3E2723;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .providers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">☕ My Cafe</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="provider.html">Providers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Our Trusted Providers</h1>
+        <p>Meet the amazing partners who help us deliver the finest coffee and food experience</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h2 class="section-title">Our Suppliers & Partners</h2>
+        <p class="section-subtitle">We work with the best to bring you quality products</p>
+
+        <!-- Providers Grid -->
+        <div class="providers-grid">
+            <!-- Coffee Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&h=400&fit=crop" alt="Coffee Beans" class="provider-img">
+                <div class="provider-info">
+                    <h3>Arabica Coffee Co.</h3>
+                    <span class="provider-category">Coffee Supplier</span>
+                    <p class="provider-description">Premium coffee beans sourced directly from Ethiopian and Colombian farms. Specializing in single-origin and specialty grade beans.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Mumbai, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2018</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.9/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+
+            <!-- Bakery Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&h=400&fit=crop" alt="Bakery" class="provider-img">
+                <div class="provider-info">
+                    <h3>Fresh Bakes Bakery</h3>
+                    <span class="provider-category">Bakery Partner</span>
+                    <p class="provider-description">Daily fresh pastries, croissants, and artisan breads. All products made with organic flour and natural ingredients.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Delhi, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2019</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.8/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+
+            <!-- Dairy Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=600&h=400&fit=crop" alt="Dairy" class="provider-img">
+                <div class="provider-info">
+                    <h3>Pure Dairy Farms</h3>
+                    <span class="provider-category">Dairy Supplier</span>
+                    <p class="provider-description">Fresh milk, cream, and dairy products from grass-fed cows. Committed to sustainable and ethical farming practices.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Punjab, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2017</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.9/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+
+            <!-- Equipment Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1610632380989-680fe40816c6?w=600&h=400&fit=crop" alt="Equipment" class="provider-img">
+                <div class="provider-info">
+                    <h3>Barista Equipment Pro</h3>
+                    <span class="provider-category">Equipment Supplier</span>
+                    <p class="provider-description">Professional grade espresso machines, grinders, and café equipment. Complete maintenance and training services.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Bangalore, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2016</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.7/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+
+            <!-- Organic Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=600&h=400&fit=crop" alt="Organic" class="provider-img">
+                <div class="provider-info">
+                    <h3>Green Harvest Organic</h3>
+                    <span class="provider-category">Organic Produce</span>
+                    <p class="provider-description">Certified organic fruits, vegetables, and herbs. Farm-to-table freshness with zero pesticides.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Kerala, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2020</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.8/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+
+            <!-- Packaging Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=600&h=400&fit=crop" alt="Packaging" class="provider-img">
+                <div class="provider-info">
+                    <h3>Eco Pack Solutions</h3>
+                    <span class="provider-category">Packaging Partner</span>
+                    <p class="provider-description">Sustainable and eco-friendly packaging solutions. Biodegradable cups, containers, and takeaway packaging.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Gujarat, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2021</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.6/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p>Trusted Providers</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Quality Guaranteed</p>
+            </div>
+            <div class="stat-item">
+                <h3>5+</h3>
+                <p>Years Partnership</p>
+            </div>
+            <div class="stat-item">
+                <h3>50K+</h3>
+                <p>Products Delivered</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 My Cafe. All rights reserved. | Made with ❤️ for coffee lovers</p>
+    </footer>
+</body>
+</html>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="contact.html">Contact</a>
+</nav>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="location.html">Location</a>
+    <a href="contact.html">Contact</a>
+</nav>

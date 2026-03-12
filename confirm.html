@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - My Cafe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .confirmation-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .cafe-header {
+            background: #2c1810;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .cafe-logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .cafe-tagline {
+            font-size: 0.9em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .success-banner {
+            background: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .success-banner i {
+            margin-right: 10px;
+        }
+
+        .order-content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #ddd;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #2c1810;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .order-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .detail-value {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .order-number-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .order-number-box .label {
+            font-size: 0.9em;
+            color: #856404;
+        }
+
+        .order-number-box .number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #856404;
+            font-family: 'Courier New', monospace;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .items-table thead {
+            background: #f8f9fa;
+        }
+
+        .items-table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            color: #2c1810;
+            border-bottom: 2px solid #dee2e6;
+            font-size: 0.9em;
+        }
+
+        .items-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .items-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .item-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .item-desc {
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        .item-qty {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .item-price {
+            text-align: right;
+            font-weight: bold;
+            color: #2c1810;
+        }
+
+        .billing-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .billing-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.95em;
+        }
+
+        .billing-row.total {
+            border-top: 2px solid #2c1810;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c1810;
+        }
+
+        .billing-row.discount {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .address-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .address-box p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .payment-box {
+            background: #f3e5f5;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #9c27b0;
+            margin-top: 15px;
+        }
+
+        .payment-box .method {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #9c27b0;
+        }
+
+        .delivery-info-box {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+            margin-top: 15px;
+        }
+
+        .delivery-info-box .time {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .footer-section {
+            background: #2c1810;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            margin: 15px 0;
+            line-height: 2;
+        }
+
+        .contact-info a {
+            color: #ffc107;
+            text-decoration: none;
+        }
+
+        .thank-you {
+            font-size: 1.2em;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #2c1810;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .print-btn:hover {
+            background: #4a2817;
+            transform: scale(1.1);
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .print-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .order-content {
+                padding: 20px;
+            }
+
+            .order-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .items-table {
+                font-size: 0.9em;
+            }
+
+            .items-table th,
+            .items-table td {
+                padding: 8px 5px;
+            }
+
+            .cafe-logo {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-wrapper">
+        <!-- Cafe Header -->
+        <div class="cafe-header">
+            <div class="cafe-logo">MY CAFE</div>
+            <div class="cafe-tagline">Brewing Happiness Since 2015</div>
+        </div>
+
+        <!-- Success Banner -->
+        <div class="success-banner">
+            <i class="fas fa-check-circle"></i>
+            ORDER CONFIRMED!
+        </div>
+
+        <!-- Main Content -->
+        <div class="order-content">
+            <!-- Order Number -->
+            <div class="order-number-box">
+                <div class="label">ORDER NUMBER</div>
+                <div class="number">#MCF-2026-0847</div>
+            </div>
+
+            <!-- Order Details -->
+            <div class="section">
+                <div class="section-title">Order Details</div>
+                <div class="order-detail-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Order Date</span>
+                        <span class="detail-value">06 January 2026</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Order Time</span>
+                        <span class="detail-value">02:45 PM</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Customer Name</span>
+                        <span class="detail-value">Rahul Sharma</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Mobile Number</span>
+                        <span class="detail-value">+91 98765 43210</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Items -->
+            <div class="section">
+                <div class="section-title">Your Order</div>
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th style="text-align: center;">Qty</th>
+                            <th style="text-align: right;">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="item-name">Cappuccino</div>
+                                <div class="item-desc">Large • Extra Shot</div>
+                            </td>
+                            <td class="item-qty">2</td>
+                            <td class="item-price">₹360.00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="item-name">Club Sandwich</div>
+                                <div class="item-desc">Grilled • No Mayo</div>
+                            </td>
+                            <td class="item-qty">1</td>
+                            <td class="item-price">₹220.00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="item-name">Chocolate Muffin</div>
+                                <div class="item-desc">Fresh Baked</div>
+                            </td>
+                            <td class="item-qty">2</td>
+                            <td class="item-price">₹240.00</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="item-name">Cold Coffee</div>
+                                <div class="item-desc">Medium • With Ice Cream</div>
+                            </td>
+                            <td class="item-qty">1</td>
+                            <td class="item-price">₹150.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Billing -->
+            <div class="section">
+                <div class="section-title">Bill Summary</div>
+                <div class="billing-section">
+                    <div class="billing-row">
+                        <span>Subtotal</span>
+                        <span>₹970.00</span>
+                    </div>
+                    <div class="billing-row">
+                        <span>GST (5%)</span>
+                        <span>₹48.50</span>
+                    </div>
+                    <div class="billing-row">
+                        <span>Packaging Charges</span>
+                        <span>₹25.00</span>
+                    </div>
+                    <div class="billing-row">
+                        <span>Delivery Charges</span>
+                        <span>₹40.00</span>
+                    </div>
+                    <div class="billing-row discount">
+                        <span>Discount (FIRST10)</span>
+                        <span>-₹97.00</span>
+                    </div>
+                    <div class="billing-row total">
+                        <span>TOTAL AMOUNT</span>
+                        <span>₹986.50</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Information -->
+            <div class="section">
+                <div class="section-title">Delivery Information</div>
+                
+                <div class="delivery-info-box">
+                    <p><strong>Estimated Delivery Time:</strong></p>
+                    <p class="time">30-40 Minutes</p>
+                </div>
+
+                <div class="address-box">
+                    <p><strong>Delivery Address:</strong></p>
+                    <p>Flat No. 203, Skyline Apartments<br>
+                    Park Street, Andheri West<br>
+                    Mumbai, Maharashtra - 400058</p>
+                    <p><strong>Landmark:</strong> Near City Mall</p>
+                </div>
+
+                <div class="payment-box">
+                    <p><strong>Payment Method:</strong></p>
+                    <p class="method">Cash on Delivery (COD)</p>
+                    <p style="margin-top: 8px; font-size: 0.9em;">Amount to be paid: ₹986.50</p>
+                </div>
+            </div>
+
+            <!-- Special Instructions -->
+            <div class="section">
+                <div class="section-title">Special Instructions</div>
+                <p style="padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                    "Please ring the doorbell twice. Handle with care."
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-section">
+            <h3>Need Help?</h3>
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> Call: <a href="tel:+919876543210">+91 98765 43210</a></p>
+                <p><i class="fas fa-envelope"></i> Email: <a href="mailto:support@mycafe.com">support@mycafe.com</a></p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/919876543210">+91 98765 43210</a></p>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9em;">123 Coffee Street, Downtown, Mumbai - 400001</p>
+            <p class="thank-you">Thank you for choosing My Cafe!</p>
+        </div>
+    </div>
+
+    <!-- Print Button -->
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i>
+    </button>
+
+    <script>
+        // Update date and time
+        window.addEventListener('load', function() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-IN', { 
+                day: '2-digit', 
+                month: 'long', 
+                year: 'numeric' 
+            });
+            const timeStr = now.toLocaleTimeString('en-IN', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: true 
+            });
+            
+            // Generate random order number
+            const orderNum = 'MCF-2026-' + String(Math.floor(Math.random() * 9000) + 1000);
+            document.querySelector('.order-number-box .number').textContent = '#' + orderNum;
+        });
+    </script>
+</body>
+</html>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="contact.html">Contact</a>
+</nav>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="location.html">Location</a>
+    <a href="contact.html">Contact</a>
+</nav>
+

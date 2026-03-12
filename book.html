@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Booking - My Cafe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #F5F5F5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #D4A574;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%234A2C2A" width="1200" height="400"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .booking-wrapper {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+        }
+
+        .booking-form-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .booking-form-container h2 {
+            color: #3E2723;
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6B4423;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .guests-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .guests-selector button {
+            width: 45px;
+            height: 45px;
+            border: 2px solid #6B4423;
+            background: white;
+            color: #6B4423;
+            font-size: 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .guests-selector button:hover {
+            background: #6B4423;
+            color: white;
+        }
+
+        .guests-selector input {
+            width: 80px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .time-slot {
+            padding: 0.8rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .time-slot:hover {
+            border-color: #6B4423;
+            background: #FFF8F0;
+        }
+
+        .time-slot.selected {
+            border-color: #6B4423;
+            background: #6B4423;
+            color: white;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(107, 68, 35, 0.3);
+        }
+
+        .booking-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .info-card h3 {
+            color: #3E2723;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #F0F0F0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        .special-offer {
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFE4B5 100%);
+            border: 2px dashed #D4A574;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .special-offer h4 {
+            color: #6B4423;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .special-offer p {
+            color: #8B6F47;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .highlight-item {
+            background: #F9F9F9;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .highlight-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: #3E2723;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content h2 {
+            color: #3E2723;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .modal-btn {
+            background: #6B4423;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 968px) {
+            .booking-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">☕ My Cafe</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Table Book Karein</h1>
+            <p>Apni perfect jagah reserve karein aur special moments enjoy karein</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="booking-wrapper">
+            <div class="booking-form-container">
+                <h2>🪑 Reservation Details</h2>
+                <p class="subtitle">Apni details bharen aur hum aapke liye best table reserve kar denge</p>
+                
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Aapka Naam *</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Booking Date *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Guests *</label>
+                            <div class="guests-selector">
+                                <button type="button" onclick="changeGuests(-1)">-</button>
+                                <input type="number" id="guests" name="guests" value="2" min="1" max="20" readonly>
+                                <button type="button" onclick="changeGuests(1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Time Slot *</label>
+                        <div class="time-slots">
+                            <div class="time-slot" onclick="selectTime(this, '11:00 AM')">11:00 AM</div>
+                            <div class="time-slot" onclick="selectTime(this, '12:30 PM')">12:30 PM</div>
+                            <div class="time-slot" onclick="selectTime(this, '02:00 PM')">02:00 PM</div>
+                            <div class="time-slot" onclick="selectTime(this, '04:00 PM')">04:00 PM</div>
+                            <div class="time-slot" onclick="selectTime(this, '06:00 PM')">06:00 PM</div>
+                            <div class="time-slot" onclick="selectTime(this, '08:00 PM')">08:00 PM</div>
+                        </div>
+                        <input type="hidden" id="timeSlot" name="timeSlot" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="occasion">Occasion (Optional)</label>
+                        <select id="occasion" name="occasion">
+                            <option value="">Select occasion</option>
+                            <option value="birthday">Birthday</option>
+                            <option value="anniversary">Anniversary</option>
+                            <option value="business">Business Meeting</option>
+                            <option value="casual">Casual Dining</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Special Requests (Optional)</label>
+                        <textarea id="notes" name="notes" placeholder="Koi special request? Window seat, cake decoration, etc."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Book Table</button>
+                </form>
+            </div>
+
+            <div class="booking-info">
+                <div class="info-card">
+                    <h3>📋 Booking Guidelines</h3>
+                    <ul>
+                        <li>✓ Advance booking recommended</li>
+                        <li>✓ Reservation hold time: 15 minutes</li>
+                        <li>✓ Cancellation: 2 hours before</li>
+                        <li>✓ Group bookings: Call us</li>
+                        <li>✓ Special occasions: Inform in advance</li>
+                    </ul>
+                </div>
+
+                <div class="special-offer">
+                    <h4>🎉 Special Offer!</h4>
+                    <p>Book for 4+ people aur payen 10% discount on total bill</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>⏰ Opening Hours</h3>
+                    <ul>
+                        <li>🗓️ Mon-Fri: 10:00 AM - 10:00 PM</li>
+                        <li>🗓️ Saturday: 09:00 AM - 11:00 PM</li>
+                        <li>🗓️ Sunday: 09:00 AM - 10:00 PM</li>
+                    </ul>
+                </div>
+
+                <div class="highlights">
+                    <div class="highlight-item">
+                        <div class="highlight-icon">🍽️</div>
+                        <p>Premium Seating</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon">🎵</div>
+                        <p>Live Music</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon">📶</div>
+                        <p>Free WiFi</p>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon">🅿️</div>
+                        <p>Parking Available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">🎉</div>
+            <h2>Booking Confirm!</h2>
+            <p>Aapka table successfully book ho gaya hai. Confirmation SMS aur email aapko mil jayega.</p>
+            <p><strong>Booking ID:</strong> <span id="bookingId"></span></p>
+            <button class="modal-btn" onclick="closeModal()">OK, Dhanyavaad</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 My Cafe. Sabhi rights reserved.</p>
+        <p>Made with ❤️ aur ☕</p>
+    </footer>
+
+    <script>
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Change guests count
+        function changeGuests(change) {
+            const guestsInput = document.getElementById('guests');
+            let currentValue = parseInt(guestsInput.value);
+            let newValue = currentValue + change;
+            
+            if (newValue >= 1 && newValue <= 20) {
+                guestsInput.value = newValue;
+            }
+        }
+
+        // Select time slot
+        function selectTime(element, time) {
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            document.getElementById('timeSlot').value = time;
+        }
+
+        // Form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const timeSlot = document.getElementById('timeSlot').value;
+            if (!timeSlot) {
+                alert('Please select a time slot');
+                return;
+            }
+
+            // Generate booking ID
+            const bookingId = 'BK-' + Math.floor(Math.random() * 90000 + 10000);
+            document.getElementById('bookingId').textContent = bookingId;
+            
+            // Show success modal
+            document.getElementById('successModal').style.display = 'flex';
+            
+            // Reset form
+            this.reset();
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+        });
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="location.html">Location</a>
+    <a href="contact.html">Contact</a>
+</nav>

@@ -1,0 +1,839 @@
+import React, { useState } from 'react';
+import { Coffee, CreditCard, ShoppingCart, Plus, Minus, Trash2, Check, X } from 'lucide-react';
+
+export default function CoffeeOrderSystem() {
+  const [cart, setCart] = useState([]);
+  const [cards, setCards] = useState([]);
+  const [showCardForm, setShowCardForm] = useState(false);
+  const [showPayment, setShowPayment] = useState(false);
+  const [selectedCard, setSelectedCard] = useState(null);
+  const [orderComplete, setOrderComplete] = useState(false);
+  
+  const [cardForm, setCardForm] = useState({
+    cardNumber: '',
+    cardHolder: '',
+    expiryDate: '',
+    cvv: ''
+  });
+
+  const [coffeeMenu, setCoffeeMenu] = useState([
+    { 
+      id: 1, 
+      name: 'Espresso', 
+      price: 120, 
+      img: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400&h=300&fit=crop',
+      desc: 'Strong & bold coffee shot',
+      available: true
+    },
+    { 
+      id: 2, 
+      name: 'Cappuccino', 
+      price: 150, 
+      img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=300&fit=crop',
+      desc: 'Espresso with steamed milk foam',
+      available: true
+    },
+    { 
+      id: 3, 
+      name: 'Latte', 
+      price: 160, 
+      img: 'https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=400&h=300&fit=crop',
+      desc: 'Smooth espresso with milk',
+      available: true
+    },
+    { 
+      id: 4, 
+      name: 'Americano', 
+      price: 130, 
+      img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=300&fit=crop',
+      desc: 'Espresso diluted with hot water',
+      available: true
+    },
+    { 
+      id: 5, 
+      name: 'Mocha', 
+      price: 180, 
+      img: 'https://images.unsplash.com/photo-1607260550778-aa9d29444ce1?w=400&h=300&fit=crop',
+      desc: 'Chocolate flavored coffee',
+      available: true
+    },
+    { 
+      id: 6, 
+      name: 'Cold Coffee', 
+      price: 140, 
+      img: 'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=400&h=300&fit=crop',
+      desc: 'Chilled coffee with ice',
+      available: true
+    }
+  ]);
+
+  const toggleAvailability = (id) => {
+    setCoffeeMenu(coffeeMenu.map(item => 
+      item.id === id ? { ...item, available: !item.available } : item
+    ));
+  };
+
+  const addToCart = (coffee) => {
+    const existing = cart.find(item => item.id === coffee.id);
+    if (existing) {
+      setCart(cart.map(item => 
+        item.id === coffee.id ? { ...item, quantity: item.quantity + 1 } : item
+      ));
+    } else {
+      setCart([...cart, { ...coffee, quantity: 1 }]);
+    }
+  };
+
+  const updateQuantity = (id, change) => {
+    setCart(cart.map(item => {
+      if (item.id === id) {
+        const newQty = item.quantity + change;
+        return newQty > 0 ? { ...item, quantity: newQty } : item;
+      }
+      return item;
+    }).filter(item => item.quantity > 0));
+  };
+
+  const removeFromCart = (id) => {
+    setCart(cart.filter(item => item.id !== id));
+  };
+
+  const getTotal = () => {
+    return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  };
+
+  const handleCardInput = (e) => {
+    const { name, value } = e.target;
+    let formattedValue = value;
+
+    if (name === 'cardNumber') {
+      formattedValue = value.replace(/\s/g, '').replace(/(\d{4})/g, '$1 ').trim();
+      if (formattedValue.length > 19) return;
+    }
+    if (name === 'expiryDate') {
+      formattedValue = value.replace(/\D/g, '');
+      if (formattedValue.length > 2) {
+        formattedValue = formattedValue.slice(0, 2) + '/' + formattedValue.slice(2, 4);
+      }
+      if (formattedValue.length > 5) return;
+    }
+    if (name === 'cvv' && value.length > 3) return;
+
+    setCardForm({ ...cardForm, [name]: formattedValue });
+  };
+
+  const addCard = () => {
+    if (cardForm.cardNumber && cardForm.cardHolder && cardForm.expiryDate && cardForm.cvv) {
+      const newCard = { ...cardForm, id: Date.now() };
+      setCards([...cards, newCard]);
+      setCardForm({ cardNumber: '', cardHolder: '', expiryDate: '', cvv: '' });
+      setShowCardForm(false);
+    }
+  };
+
+  const completeOrder = () => {
+    if (!selectedCard) {
+      alert('Please select a payment card');
+      return;
+    }
+    setOrderComplete(true);
+    setTimeout(() => {
+      setCart([]);
+      setShowPayment(false);
+      setOrderComplete(false);
+      setSelectedCard(null);
+    }, 3000);
+  };
+
+  return (
+    <div className="min-h-screen bg-neutral-900 text-white">
+      {/* Header */}
+      <div className="bg-neutral-800 shadow-lg sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+          <div className="flex items-center gap-3">
+            <Coffee className="w-8 h-8 text-amber-500" />
+            <h1 className="text-2xl font-bold">Premium Coffee House</h1>
+          </div>
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => document.getElementById('manage-menu').scrollIntoView({ behavior: 'smooth' })}
+              className="px-4 py-2 bg-neutral-700 rounded-lg hover:bg-neutral-600 transition text-sm"
+            >
+              Manage Menu
+            </button>
+            <button 
+              onClick={() => setShowPayment(true)}
+              className="relative"
+              disabled={cart.length === 0}
+            >
+              <ShoppingCart className="w-6 h-6" />
+              {cart.length > 0 && (
+                <span className="absolute -top-2 -right-2 bg-amber-500 text-black text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  {cart.length}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Menu Grid */}
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        <h2 className="text-3xl font-bold mb-6">Our Menu</h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {coffeeMenu.filter(coffee => coffee.available).map(coffee => (
+            <div key={coffee.id} className="bg-neutral-800 rounded-xl overflow-hidden shadow-xl hover:shadow-2xl transition-all hover:scale-105">
+              <img 
+                src={coffee.img} 
+                alt={coffee.name}
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-5">
+                <h3 className="text-xl font-bold mb-2">{coffee.name}</h3>
+                <p className="text-neutral-400 text-sm mb-4">{coffee.desc}</p>
+                <div className="flex items-center justify-between">
+                  <span className="text-2xl font-bold text-amber-500">₹{coffee.price}</span>
+                  <button
+                    onClick={() => addToCart(coffee)}
+                    className="bg-amber-500 text-black px-6 py-2 rounded-lg font-semibold hover:bg-amber-600 transition flex items-center gap-2"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Manage Menu Section */}
+        <div id="manage-menu" className="mt-12 bg-neutral-800 rounded-xl p-6">
+          <h2 className="text-2xl font-bold mb-6">Manage Menu Items</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {coffeeMenu.map(coffee => (
+              <div key={coffee.id} className="bg-neutral-700 p-4 rounded-lg flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <img src={coffee.img} alt={coffee.name} className="w-16 h-16 object-cover rounded-lg" />
+                  <div>
+                    <h3 className="font-bold">{coffee.name}</h3>
+                    <p className="text-sm text-neutral-400">₹{coffee.price}</p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => toggleAvailability(coffee.id)}
+                  className={`px-4 py-2 rounded-lg font-semibold transition ${
+                    coffee.available 
+                      ? 'bg-green-600 hover:bg-green-700' 
+                      : 'bg-red-600 hover:bg-red-700'
+                  }`}
+                >
+                  {coffee.available ? 'Available' : 'Unavailable'}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Cart/Payment Modal */}
+      {showPayment && (
+        <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center p-4 z-50">
+          <div className="bg-neutral-800 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            {orderComplete ? (
+              <div className="text-center py-12 px-6">
+                <div className="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Check className="w-16 h-16 text-white" />
+                </div>
+                <h3 className="text-3xl font-bold text-green-400 mb-3">Order Confirmed!</h3>
+                <p className="text-neutral-300 text-lg">Your coffee is being prepared</p>
+              </div>
+            ) : (
+              <>
+                <div className="p-6 border-b border-neutral-700 flex justify-between items-center">
+                  <h2 className="text-2xl font-bold">Your Order</h2>
+                  <button onClick={() => setShowPayment(false)} className="text-neutral-400 hover:text-white">
+                    <X className="w-6 h-6" />
+                  </button>
+                </div>
+
+                <div className="p-6">
+                  {/* Cart Items */}
+                  {cart.length === 0 ? (
+                    <p className="text-neutral-400 text-center py-8">Your cart is empty</p>
+                  ) : (
+                    <div className="space-y-4 mb-6">
+                      {cart.map(item => (
+                        <div key={item.id} className="flex items-center gap-4 bg-neutral-700 p-4 rounded-lg">
+                          <img src={item.img} alt={item.name} className="w-20 h-20 object-cover rounded-lg" />
+                          <div className="flex-1">
+                            <h3 className="font-bold text-lg">{item.name}</h3>
+                            <p className="text-amber-500 font-semibold">₹{item.price}</p>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <button 
+                              onClick={() => updateQuantity(item.id, -1)} 
+                              className="w-8 h-8 bg-neutral-600 rounded flex items-center justify-center hover:bg-neutral-500"
+                            >
+                              <Minus className="w-4 h-4" />
+                            </button>
+                            <span className="w-8 text-center font-bold text-lg">{item.quantity}</span>
+                            <button 
+                              onClick={() => updateQuantity(item.id, 1)} 
+                              className="w-8 h-8 bg-neutral-600 rounded flex items-center justify-center hover:bg-neutral-500"
+                            >
+                              <Plus className="w-4 h-4" />
+                            </button>
+                            <button 
+                              onClick={() => removeFromCart(item.id)} 
+                              className="w-8 h-8 bg-red-600 rounded flex items-center justify-center hover:bg-red-700 ml-2"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {cart.length > 0 && (
+                    <>
+                      {/* Payment Cards */}
+                      <div className="mb-6">
+                        <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                          <CreditCard className="w-5 h-5" />
+                          Payment Method
+                        </h3>
+                        
+                        {cards.length > 0 && (
+                          <div className="space-y-3 mb-4">
+                            {cards.map(card => (
+                              <div 
+                                key={card.id} 
+                                onClick={() => setSelectedCard(card.id)}
+                                className={`p-4 rounded-xl cursor-pointer transition ${
+                                  selectedCard === card.id 
+                                    ? 'bg-gradient-to-r from-amber-600 to-amber-500 shadow-lg' 
+                                    : 'bg-gradient-to-r from-neutral-700 to-neutral-600 hover:from-neutral-600 hover:to-neutral-500'
+                                }`}
+                              >
+                                <div className="flex justify-between items-center">
+                                  <div>
+                                    <p className="font-mono text-lg tracking-wider mb-1">{card.cardNumber}</p>
+                                    <p className="text-sm opacity-90">{card.cardHolder}</p>
+                                    <p className="text-xs opacity-75 mt-1">Exp: {card.expiryDate}</p>
+                                  </div>
+                                  {selectedCard === card.id && (
+                                    <div className="w-6 h-6 bg-white rounded-full flex items-center justify-center">
+                                      <Check className="w-4 h-4 text-amber-600" />
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {!showCardForm ? (
+                          <button
+                            onClick={() => setShowCardForm(true)}
+                            className="w-full bg-neutral-700 text-white py-3 rounded-lg hover:bg-neutral-600 transition border-2 border-dashed border-neutral-600"
+                          >
+                            + Add New Card
+                          </button>
+                        ) : (
+                          <div className="bg-neutral-700 p-4 rounded-lg space-y-3">
+                            <input
+                              type="text"
+                              name="cardNumber"
+                              placeholder="Card Number"
+                              value={cardForm.cardNumber}
+                              onChange={handleCardInput}
+                              className="w-full p-3 bg-neutral-600 border border-neutral-500 rounded-lg focus:outline-none focus:border-amber-500"
+                            />
+                            <input
+                              type="text"
+                              name="cardHolder"
+                              placeholder="Cardholder Name"
+                              value={cardForm.cardHolder}
+                              onChange={handleCardInput}
+                              className="w-full p-3 bg-neutral-600 border border-neutral-500 rounded-lg focus:outline-none focus:border-amber-500"
+                            />
+                            <div className="grid grid-cols-2 gap-3">
+                              <input
+                                type="text"
+                                name="expiryDate"
+                                placeholder="MM/YY"
+                                value={cardForm.expiryDate}
+                                onChange={handleCardInput}
+                                className="p-3 bg-neutral-600 border border-neutral-500 rounded-lg focus:outline-none focus:border-amber-500"
+                              />
+                              <input
+                                type="text"
+                                name="cvv"
+                                placeholder="CVV"
+                                value={cardForm.cvv}
+                                onChange={handleCardInput}
+                                className="p-3 bg-neutral-600 border border-neutral-500 rounded-lg focus:outline-none focus:border-amber-500"
+                              />
+                            </div>
+                            <div className="flex gap-2">
+                              <button
+                                onClick={addCard}
+                                className="flex-1 bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold"
+                              >
+                                Save Card
+                              </button>
+                              <button
+                                onClick={() => setShowCardForm(false)}
+                                className="flex-1 bg-neutral-600 text-white py-3 rounded-lg hover:bg-neutral-500 transition"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Total & Pay */}
+                      <div className="border-t border-neutral-700 pt-4">
+                        <div className="flex justify-between items-center text-2xl font-bold mb-4">
+                          <span>Total Amount:</span>
+                          <span className="text-amber-500">₹{getTotal()}</span>
+                        </div>
+                        <button
+                          onClick={completeOrder}
+                          disabled={!selectedCard}
+                          className="w-full bg-amber-500 text-black py-4 rounded-lg hover:bg-amber-600 transition font-bold text-lg disabled:bg-neutral-600 disabled:text-neutral-400 disabled:cursor-not-allowed"
+                        >
+                          {selectedCard ? 'Pay Now' : 'Select Payment Method'}
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="contact.html">Contact</a>
+</nav>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Providers - My Cafe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1600&h=600&fit=crop') center/cover;
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #3E2723;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Providers Grid */
+        .providers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .provider-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .provider-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .provider-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .provider-info {
+            padding: 1.5rem;
+        }
+
+        .provider-info h3 {
+            color: #3E2723;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .provider-category {
+            color: #6B4423;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: #FFE4B5;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .provider-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .provider-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .detail-item strong {
+            color: #3E2723;
+        }
+
+        /* Contact Button */
+        .contact-btn {
+            display: inline-block;
+            background: #6B4423;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #3E2723;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
+            color: white;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #3E2723;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .providers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">☕ My Cafe</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="provider.html">Providers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Our Trusted Providers</h1>
+        <p>Meet the amazing partners who help us deliver the finest coffee and food experience</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h2 class="section-title">Our Suppliers & Partners</h2>
+        <p class="section-subtitle">We work with the best to bring you quality products</p>
+
+        <!-- Providers Grid -->
+        <div class="providers-grid">
+            <!-- Coffee Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&h=400&fit=crop" alt="Coffee Beans" class="provider-img">
+                <div class="provider-info">
+                    <h3>Arabica Coffee Co.</h3>
+                    <span class="provider-category">Coffee Supplier</span>
+                    <p class="provider-description">Premium coffee beans sourced directly from Ethiopian and Colombian farms. Specializing in single-origin and specialty grade beans.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Mumbai, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2018</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.9/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+
+            <!-- Bakery Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&h=400&fit=crop" alt="Bakery" class="provider-img">
+                <div class="provider-info">
+                    <h3>Fresh Bakes Bakery</h3>
+                    <span class="provider-category">Bakery Partner</span>
+                    <p class="provider-description">Daily fresh pastries, croissants, and artisan breads. All products made with organic flour and natural ingredients.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Delhi, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2019</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.8/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+
+            <!-- Dairy Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=600&h=400&fit=crop" alt="Dairy" class="provider-img">
+                <div class="provider-info">
+                    <h3>Pure Dairy Farms</h3>
+                    <span class="provider-category">Dairy Supplier</span>
+                    <p class="provider-description">Fresh milk, cream, and dairy products from grass-fed cows. Committed to sustainable and ethical farming practices.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Punjab, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2017</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.9/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+
+            <!-- Equipment Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1610632380989-680fe40816c6?w=600&h=400&fit=crop" alt="Equipment" class="provider-img">
+                <div class="provider-info">
+                    <h3>Barista Equipment Pro</h3>
+                    <span class="provider-category">Equipment Supplier</span>
+                    <p class="provider-description">Professional grade espresso machines, grinders, and café equipment. Complete maintenance and training services.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Bangalore, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2016</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.7/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+
+            <!-- Organic Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=600&h=400&fit=crop" alt="Organic" class="provider-img">
+                <div class="provider-info">
+                    <h3>Green Harvest Organic</h3>
+                    <span class="provider-category">Organic Produce</span>
+                    <p class="provider-description">Certified organic fruits, vegetables, and herbs. Farm-to-table freshness with zero pesticides.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Kerala, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2020</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.8/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+
+            <!-- Packaging Supplier -->
+            <div class="provider-card">
+                <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=600&h=400&fit=crop" alt="Packaging" class="provider-img">
+                <div class="provider-info">
+                    <h3>Eco Pack Solutions</h3>
+                    <span class="provider-category">Packaging Partner</span>
+                    <p class="provider-description">Sustainable and eco-friendly packaging solutions. Biodegradable cups, containers, and takeaway packaging.</p>
+                    <div class="provider-details">
+                        <div class="detail-item">📍 <strong>Location:</strong> Gujarat, India</div>
+                        <div class="detail-item">⏱️ <strong>Since:</strong> 2021</div>
+                        <div class="detail-item">⭐ <strong>Rating:</strong> 4.6/5</div>
+                    </div>
+                    <a href="#" class="contact-btn">Contact Provider</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p>Trusted Providers</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Quality Guaranteed</p>
+            </div>
+            <div class="stat-item">
+                <h3>5+</h3>
+                <p>Years Partnership</p>
+            </div>
+            <div class="stat-item">
+                <h3>50K+</h3>
+                <p>Products Delivered</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 My Cafe. All rights reserved. | Made with ❤️ for coffee lovers</p>
+    </footer>
+</body>
+</html>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="contact.html">Contact</a
+      <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="location.html">Location</a>
+    <a href="contact.html">Contact</a>
+</nav>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Coffee House - Order & Payment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #111827;
+            color: #fff;
+        }
+
+        .coffee-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .card-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-gradient.selected {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #f59e0b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-gray-800 shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <svg class="w-8 h-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                <h1 class="text-2xl font-bold">Premium Coffee House</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="scrollToManage()" class="px-4 py-2 bg-gray-700 rounded-lg hover:bg-gray-600 transition text-sm">
+                    Manage Menu
+                </button>
+                <button onclick="openCart()" class="relative">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    <span id="cartBadge" class="absolute -top-2 -right-2 bg-amber-500 text-black text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <h2 class="text-3xl font-bold mb-6">Our Menu</h2>
+        <div id="menuGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <!-- Menu items will be loaded here -->
+        </div>
+
+        <!-- Manage Menu Section -->
+        <div id="manageMenu" class="bg-gray-800 rounded-xl p-6">
+            <h2 class="text-2xl font-bold mb-6">Manage Menu Items</h2>
+            <div id="manageGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Manage items will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Cart/Payment Modal -->
+    <div id="cartModal" class="modal">
+        <div class="bg-gray-800 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto m-4">
+            <!-- Order Success -->
+            <div id="orderSuccess" class="hidden text-center py-12 px-6">
+                <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-3xl font-bold text-green-400 mb-3">Order Confirmed!</h3>
+                <p class="text-gray-300 text-lg">Your coffee is being prepared</p>
+            </div>
+
+            <!-- Cart Content -->
+            <div id="cartContent">
+                <div class="p-6 border-b border-gray-700 flex justify-between items-center">
+                    <h2 class="text-2xl font-bold">Your Order</h2>
+                    <button onclick="closeCart()" class="text-gray-400 hover:text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-6">
+                    <div id="cartItems" class="space-y-4 mb-6">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+
+                    <div id="paymentSection" class="hidden">
+                        <!-- Payment Cards -->
+                        <div class="mb-6">
+                            <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                                </svg>
+                                Payment Method
+                            </h3>
+                            
+                            <div id="savedCards" class="space-y-3 mb-4">
+                                <!-- Saved cards will be loaded here -->
+                            </div>
+
+                            <button id="showCardFormBtn" onclick="toggleCardForm()" class="w-full bg-gray-700 text-white py-3 rounded-lg hover:bg-gray-600 transition border-2 border-dashed border-gray-600">
+                                + Add New Card
+                            </button>
+
+                            <div id="cardForm" class="hidden bg-gray-700 p-4 rounded-lg space-y-3 mt-4">
+                                <input type="text" id="cardNumber" placeholder="Card Number" maxlength="19" class="w-full p-3 bg-gray-600 border border-gray-500 rounded-lg text-white">
+                                <input type="text" id="cardHolder" placeholder="Cardholder Name" class="w-full p-3 bg-gray-600 border border-gray-500 rounded-lg text-white">
+                                <div class="grid grid-cols-2 gap-3">
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" class="p-3 bg-gray-600 border border-gray-500 rounded-lg text-white">
+                                    <input type="text" id="cvv" placeholder="CVV" maxlength="3" class="p-3 bg-gray-600 border border-gray-500 rounded-lg text-white">
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="saveCard()" class="flex-1 bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold">
+                                        Save Card
+                                    </button>
+                                    <button onclick="toggleCardForm()" class="flex-1 bg-gray-600 text-white py-3 rounded-lg hover:bg-gray-500 transition">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Total & Pay -->
+                        <div class="border-t border-gray-700 pt-4">
+                            <div class="flex justify-between items-center text-2xl font-bold mb-4">
+                                <span>Total Amount:</span>
+                                <span id="totalAmount" class="text-amber-500">₹0</span>
+                            </div>
+                            <button id="payButton" onclick="completeOrder()" disabled class="w-full bg-amber-500 text-black py-4 rounded-lg hover:bg-amber-600 transition font-bold text-lg disabled:bg-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed">
+                                Select Payment Method
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        let coffeeMenu = [
+            { 
+                id: 1, 
+                name: 'Espresso', 
+                price: 120, 
+                img: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400&h=300&fit=crop',
+                desc: 'Strong & bold coffee shot',
+                available: true
+            },
+            { 
+                id: 2, 
+                name: 'Cappuccino', 
+                price: 150, 
+                img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=300&fit=crop',
+                desc: 'Espresso with steamed milk foam',
+                available: true
+            },
+            { 
+                id: 3, 
+                name: 'Latte', 
+                price: 160, 
+                img: 'https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=400&h=300&fit=crop',
+                desc: 'Smooth espresso with milk',
+                available: true
+            },
+            { 
+                id: 4, 
+                name: 'Americano', 
+                price: 130, 
+                img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=300&fit=crop',
+                desc: 'Espresso diluted with hot water',
+                available: true
+            },
+            { 
+                id: 5, 
+                name: 'Mocha', 
+                price: 180, 
+                img: 'https://images.unsplash.com/photo-1607260550778-aa9d29444ce1?w=400&h=300&fit=crop',
+                desc: 'Chocolate flavored coffee',
+                available: true
+            },
+            { 
+                id: 6, 
+                name: 'Cold Coffee', 
+                price: 140, 
+                img: 'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=400&h=300&fit=crop',
+                desc: 'Chilled coffee with ice',
+                available: true
+            }
+        ];
+
+        let cart = [];
+        let cards = [];
+        let selectedCard = null;
+
+        // Initialize
+        function init() {
+            renderMenu();
+            renderManageMenu();
+            updateCartBadge();
+        }
+
+        // Render Menu
+        function renderMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = '';
+            
+            coffeeMenu.filter(c => c.available).forEach(coffee => {
+                menuGrid.innerHTML += `
+                    <div class="coffee-card bg-gray-800 rounded-xl overflow-hidden shadow-xl transition-all duration-300">
+                        <img src="${coffee.img}" alt="${coffee.name}" class="w-full h-48 object-cover">
+                        <div class="p-5">
+                            <h3 class="text-xl font-bold mb-2">${coffee.name}</h3>
+                            <p class="text-gray-400 text-sm mb-4">${coffee.desc}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-amber-500">₹${coffee.price}</span>
+                                <button onclick="addToCart(${coffee.id})" class="bg-amber-500 text-black px-6 py-2 rounded-lg font-semibold hover:bg-amber-600 transition flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Render Manage Menu
+        function renderManageMenu() {
+            const manageGrid = document.getElementById('manageGrid');
+            manageGrid.innerHTML = '';
+            
+            coffeeMenu.forEach(coffee => {
+                manageGrid.innerHTML += `
+                    <div class="bg-gray-700 p-4 rounded-lg flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <img src="${coffee.img}" alt="${coffee.name}" class="w-16 h-16 object-cover rounded-lg">
+                            <div>
+                                <h3 class="font-bold">${coffee.name}</h3>
+                                <p class="text-sm text-gray-400">₹${coffee.price}</p>
+                            </div>
+                        </div>
+                        <button onclick="toggleAvailability(${coffee.id})" class="px-4 py-2 rounded-lg font-semibold transition ${coffee.available ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'}">
+                            ${coffee.available ? 'Available' : 'Unavailable'}
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        // Toggle Availability
+        function toggleAvailability(id) {
+            const coffee = coffeeMenu.find(c => c.id === id);
+            coffee.available = !coffee.available;
+            renderMenu();
+            renderManageMenu();
+        }
+
+        // Add to Cart
+        function addToCart(id) {
+            const coffee = coffeeMenu.find(c => c.id === id);
+            const existing = cart.find(c => c.id === id);
+            
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ ...coffee, quantity: 1 });
+            }
+            
+            updateCartBadge();
+        }
+
+        // Update Cart Badge
+        function updateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            if (cart.length > 0) {
+                badge.textContent = cart.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Open Cart
+        function openCart() {
+            if (cart.length === 0) return;
+            
+            document.getElementById('cartModal').classList.add('active');
+            renderCart();
+            document.getElementById('paymentSection').classList.remove('hidden');
+        }
+
+        // Close Cart
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        // Render Cart
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-400 text-center py-8">Your cart is empty</p>';
+                document.getElementById('paymentSection').classList.add('hidden');
+                return;
+            }
+            
+            cartItems.innerHTML = '';
+            cart.forEach(item => {
+                cartItems.innerHTML += `
+                    <div class="flex items-center gap-4 bg-gray-700 p-4 rounded-lg">
+                        <img src="${item.img}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h3 class="font-bold text-lg">${item.name}</h3>
+                            <p class="text-amber-500 font-semibold">₹${item.price}</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-8 h-8 bg-gray-600 rounded flex items-center justify-center hover:bg-gray-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+                                </svg>
+                            </button>
+                            <span class="w-8 text-center font-bold text-lg">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-8 h-8 bg-gray-600 rounded flex items-center justify-center hover:bg-gray-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                </svg>
+                            </button>
+                            <button onclick="removeFromCart(${item.id})" class="w-8 h-8 bg-red-600 rounded flex items-center justify-center hover:bg-red-700 ml-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            updateTotal();
+            renderSavedCards();
+        }
+
+        // Update Quantity
+        function updateQuantity(id, change) {
+            const item = cart.find(c => c.id === id);
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                removeFromCart(id);
+            } else {
+                renderCart();
+            }
+        }
+
+        // Remove from Cart
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateCartBadge();
+            renderCart();
+        }
+
+        // Update Total
+        function updateTotal() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('totalAmount').textContent = `₹${total}`;
+        }
+
+        // Format Card Number
+        document.getElementById('cardNumber')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formatted = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formatted;
+        });
+
+        // Format Expiry Date
+        document.getElementById('expiryDate')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // Toggle Card Form
+        function toggleCardForm() {
+            const form = document.getElementById('cardForm');
+            form.classList.toggle('hidden');
+        }
+
+        // Save Card
+        function saveCard() {
+            const cardNumber = document.getElementById('cardNumber').value;
+            const cardHolder = document.getElementById('cardHolder').value;
+            const expiryDate = document.getElementById('expiryDate').value;
+            const cvv = document.getElementById('cvv').value;
+            
+            if (!cardNumber || !cardHolder || !expiryDate || !cvv) {
+                alert('Please fill all card details');
+                return;
+            }
+            
+            cards.push({
+                id: Date.now(),
+                cardNumber,
+                cardHolder,
+                expiryDate,
+                cvv
+            });
+            
+            // Clear form
+            document.getElementById('cardNumber').value = '';
+            document.getElementById('cardHolder').value = '';
+            document.getElementById('expiryDate').value = '';
+            document.getElementById('cvv').value = '';
+            
+            toggleCardForm();
+            renderSavedCards();
+        }
+
+        // Render Saved Cards
+        function renderSavedCards() {
+            const savedCards = document.getElementById('savedCards');
+            savedCards.innerHTML = '';
+            
+            cards.forEach(card => {
+                savedCards.innerHTML += `
+                    <div onclick="selectCard(${card.id})" class="card-gradient p-4 rounded-xl cursor-pointer transition ${selectedCard === card.id ? 'selected' : ''}">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-mono text-lg tracking-wider mb-1">${card.cardNumber}</p>
+                                <p class="text-sm opacity-90">${card.cardHolder}</p>
+                                <p class="text-xs opacity-75 mt-1">Exp: ${card.expiryDate}</p>
+                            </div>
+                            ${selectedCard === card.id ? `
+                                <div class="w-6 h-6 bg-white rounded-full flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            updatePayButton();
+        }
+
+        // Select Card
+        function selectCard(id) {
+            selectedCard = id;
+            renderSavedCards();
+        }
+
+        // Update Pay Button
+        function updatePayButton() {
+            const payButton = document.getElementById('payButton');
+            if (selectedCard) {
+                payButton.disabled = false;
+                payButton.textContent = 'Pay Now';
+            } else {
+                payButton.disabled = true;
+                payButton.textContent = 'Select Payment Method';
+            }
+        }
+
+        // Complete Order
+        function completeOrder() {
+            if (!selectedCard) {
+                alert('Please select a payment card');
+                return;
+            }
+            
+            document.getElementById('cartContent').classList.add('hidden');
+            document.getElementById('orderSuccess').classList.remove('hidden');
+            
+            setTimeout(() => {
+                cart = [];
+                selectedCard = null;
+                updateCartBadge();
+                closeCart();
+                document.getElementById('cartContent').classList.remove('hidden');
+                document.getElementById('orderSuccess').classList.add('hidden');
+            }, 3000);
+        }
+
+        // Scroll to Manage
+        function scrollToManage() {
+            document.getElementById('manageMenu').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="contact.html">Contact</a>
+</nav>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="location.html">Location</a>
+    <a href="contact.html">Contact</a>
+</nav>
+

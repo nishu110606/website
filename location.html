@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Location | My Cafe</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#f4f6f8;
+}
+
+/* HEADER – REAL CAFE IMAGE */
+.header{
+    background:url("https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb");
+    height:300px;
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:36px;
+    font-weight:bold;
+    text-shadow:2px 2px 6px black;
+}
+
+/* LOCATION SECTION */
+.location{
+    max-width:1100px;
+    margin:auto;
+    padding:50px 20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+/* INFO BOX */
+.info{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+.info h2{
+    color:#6f4e37;
+    margin-bottom:15px;
+}
+
+.info p{
+    color:#555;
+    line-height:1.7;
+    margin-bottom:10px;
+}
+
+/* REAL MAP */
+.map iframe{
+    width:100%;
+    height:100%;
+    min-height:350px;
+    border:none;
+    border-radius:15px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .location{
+        grid-template-columns:1fr;
+    }
+    .header{
+        font-size:26px;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    Visit Our Cafe
+</div>
+
+<!-- LOCATION -->
+<div class="location">
+
+    <!-- ADDRESS INFO -->
+    <div class="info">
+        <h2>My Cafe</h2>
+        <p><strong>📍 Address:</strong><br>
+        Near City Center, Main Road,<br>
+        Ahmedabad, Gujarat – 380001</p>
+
+        <p><strong>⏰ Opening Hours:</strong><br>
+        Mon – Sun: 9:00 AM – 11:00 PM</p>
+
+        <p><strong>📞 Phone:</strong><br>
+        +91 98765 43210</p>
+
+        <p><strong>📧 Email:</strong><br>
+        mycafe@gmail.com</p>
+
+        <p><strong>🅿 Parking:</strong><br>
+        Available</p>
+    </div>
+
+    <!-- GOOGLE MAP (REAL) -->
+    <div class="map">
+        <iframe 
+          src="https://www.google.com/maps?q=Ahmedabad%20Gujarat&output=embed">
+        </iframe>
+    </div>
+
+</div>
+
+</body>
+</html>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="contact.html">Contact</a>
+</nav>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="location.html">Location</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+
+
+

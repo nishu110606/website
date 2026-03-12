@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pay Securely | My Cafe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url("https://images.unsplash.com/photo-1511920170033-f8396924c348");
+    background-size:cover;
+    background-position:center;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* PAYMENT CARD */
+.payment-container{
+    background:#fff;
+    width:420px;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 25px 45px rgba(0,0,0,0.4);
+}
+
+/* HEADER */
+.payment-header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.payment-header h2{
+    color:#6f4e37;
+    margin-bottom:6px;
+}
+
+.payment-header p{
+    font-size:14px;
+    color:#777;
+}
+
+/* FORM */
+.payment-form input,
+.payment-form select{
+    width:100%;
+    padding:13px;
+    margin-bottom:14px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:14px;
+}
+
+.payment-form input:focus,
+.payment-form select:focus{
+    outline:none;
+    border-color:#6f4e37;
+}
+
+/* ROW */
+.row{
+    display:flex;
+    gap:10px;
+}
+
+.row input{
+    flex:1;
+}
+
+/* BUTTON */
+.payment-form button{
+    width:100%;
+    padding:14px;
+    background:#6f4e37;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.payment-form button:hover{
+    background:#5a3d2b;
+}
+
+/* FOOTER */
+.secure-info{
+    text-align:center;
+    margin-top:15px;
+    font-size:13px;
+    color:#555;
+}
+
+/* SUCCESS MESSAGE */
+.success{
+    display:none;
+    text-align:center;
+    color:green;
+    font-weight:600;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="payment-container">
+    <div class="payment-header">
+        <h2>Pay Securely</h2>
+        <p>Complete your order at My Cafe</p>
+    </div>
+
+    <form class="payment-form" onsubmit="return payNow()">
+        <input type="text" id="name" placeholder="Cardholder Name" required>
+        <input type="text" id="card" placeholder="Card Number" maxlength="16" required>
+
+        <div class="row">
+            <input type="text" placeholder="MM / YY" required>
+            <input type="password" placeholder="CVV" maxlength="3" required>
+        </div>
+
+        <select required>
+            <option value="">Select Payment Method</option>
+            <option>Credit Card</option>
+            <option>Debit Card</option>
+            <option>UPI</option>
+            <option>Net Banking</option>
+        </select>
+
+        <input type="number" placeholder="Amount (₹)" required>
+
+        <button type="submit">Pay Securely</button>
+    </form>
+
+    <div class="secure-info">
+        🔒 SSL Secured • PCI-DSS Compliant • 100% Safe
+    </div>
+
+    <div class="success" id="successMsg">
+        ✅ Payment Successful! Thank you ☕
+    </div>
+</div>
+
+<script>
+function payNow(){
+    document.getElementById("successMsg").style.display = "block";
+    return false; // demo purpose (no real charge)
+}
+</script>
+
+</body>
+</html>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="contact.html">Contact</a>
+</nav>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="location.html">Location</a>
+    <a href="contact.html">Contact</a>
+</nav>

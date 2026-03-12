@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Cafe Chatbot</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:url("https://images.unsplash.com/photo-1509042239860-f550ce710b93") no-repeat center center fixed;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.chatbox{
+    width:400px;
+    height:520px;
+    background:white;
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    overflow:hidden;
+}
+
+.chat-header{
+    background:#6f4e37;
+    color:white;
+    padding:18px;
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.chat-body{
+    flex:1;
+    padding:15px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    background:#f8f8f8;
+}
+
+.message{
+    padding:12px 15px;
+    border-radius:15px;
+    font-size:14px;
+    line-height:1.5;
+    max-width:75%;
+    word-wrap: break-word;
+}
+
+.bot{
+    background:#ececec;
+    align-self:flex-start;
+}
+
+.user{
+    background:#6f4e37;
+    color:white;
+    align-self:flex-end;
+}
+
+.chat-input{
+    display:flex;
+    border-top:1px solid #ddd;
+}
+
+.chat-input input{
+    flex:1;
+    padding:12px 15px;
+    border:none;
+    font-size:14px;
+}
+
+.chat-input button{
+    padding:12px 20px;
+    border:none;
+    background:#6f4e37;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.chat-input button:hover{
+    background:#5a3d2b;
+}
+
+.chat-body::-webkit-scrollbar{
+    width:6px;
+}
+
+.chat-body::-webkit-scrollbar-thumb{
+    background-color: rgba(0,0,0,0.2);
+    border-radius:3px;
+}
+
+@media(max-width:420px){
+    .chatbox{
+        width:90%;
+        height:500px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="chatbox">
+    <div class="chat-header">☕ My Cafe Chatbot</div>
+
+    <div class="chat-body" id="chatBody">
+        <div class="message bot">Hello 👋 Welcome to My Cafe! How can I help you today?</div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter'){sendMessage();}">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function sendMessage(){
+    const input = document.getElementById("userInput");
+    const msg = input.value.trim();
+    if(msg === "") return;
+
+    // Show user message
+    addMessage(msg, "user");
+    input.value = "";
+
+    // Bot reply after short delay
+    setTimeout(()=>{botReply(msg.toLowerCase());}, 700);
+}
+
+function addMessage(text, type){
+    const chatBody = document.getElementById("chatBody");
+    const msgDiv = document.createElement("div");
+    msgDiv.className = "message " + type;
+    msgDiv.innerText = text;
+    chatBody.appendChild(msgDiv);
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function botReply(userMsg){
+    let reply = "Sorry, I didn't understand. Please ask about menu, timings, location, or orders.";
+
+    if(userMsg.includes("menu")){
+        reply = "☕ Our menu includes Coffee, Cold Coffee, Cappuccino, Cakes & Sandwiches.";
+    } 
+    else if(userMsg.includes("time") || userMsg.includes("open")){
+        reply = "⏰ We are open daily from 9:00 AM to 11:00 PM.";
+    }
+    else if(userMsg.includes("location") || userMsg.includes("address")){
+        reply = "📍 We are located near City Center, Ahmedabad, Gujarat.";
+    }
+    else if(userMsg.includes("order")){
+        reply = "🛒 You can place an order online via our website or visit us directly!";
+    }
+    else if(userMsg.includes("wifi")){
+        reply = "📶 Free Wi-Fi is available for all customers.";
+    }
+    else if(userMsg.includes("hello") || userMsg.includes("hi")){
+        reply = "Hello 😊 How can I help you today?";
+    }
+
+    addMessage(reply, "bot");
+}
+</script>
+
+</body>
+</html>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="join.html">Provider</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="location.html">Location</a>
+    <a href="contact.html">Contact</a>
+</nav>
